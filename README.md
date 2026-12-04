@@ -138,7 +138,6 @@ tests/           # тести
 
 ## Розподіл роботи
 
-- **Усі:** спільна розробка `syntax_tree.py` та узгодження формату вхідного файлу.
 - **A:** `parser.py` — читання та розбір файлів.
 - **B:** `terms.py` — `substitute`, `free_vars`, `equal`.
 - **C:** `checker.py` — `check_proof`, правила `axiom`, `mp`, `refl`, робота з `assume/end`.
