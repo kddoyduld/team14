@@ -72,3 +72,21 @@ class ForAll:
         return isinstance(other, ForAll) and self.var == other.var and self.body == other.body
 
 
+# 3. 2 + 0 = 2   by inst A1 [x:=2]
+#    num=3, formula=..., rule='inst', refs=['A1'], subst={'x': ...}
+class Step:
+    """
+    Один рядок доведення.
+    Приклад: 3. 2 + 0 = 2  by inst A1 [x:=2]
+        num     — номер кроку (3)
+        formula — формула кроку (2 + 0 = 2)
+        rule    — назва правила ('inst')
+        refs    — посилання: кроки числами, аксіоми рядками (['A1'])
+        subst   — підстановка, тільки для inst ({'x': 2})
+    """
+    def __init__(self, num, formula, rule, refs, subst=None):
+        self.num = num
+        self.formula = formula
+        self.rule = rule
+        self.refs = refs
+        self.subst = subst
