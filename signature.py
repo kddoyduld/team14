@@ -26,7 +26,7 @@ def parse_symbol_list(text: str) -> dict[str, int]:
         if not item:
             continue
         name, slash, arity = item.rpartition("/")
-        if not slash:                      # немає '/': арність 0
+        if not slash:                     
             name, arity = item, "0"
         if not name or not arity.isdigit():
             raise SignatureError(f"Неправильне оголошення символу: '{item}'")
@@ -68,7 +68,7 @@ class Signature:
     def check_formula(self, f) -> None:
         """Кидає SignatureError, якщо в формулі є невідомий символ."""
         match f:
-            case Eq(left=l, right=r):      # '=' вбудована рівність
+            case Eq(left=l, right=r):      
                 self.check_term(l)
                 self.check_term(r)
             case Implies(left=l, right=r):
