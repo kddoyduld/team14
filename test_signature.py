@@ -27,15 +27,15 @@ def test_signature_checks():
     sig = Signature.from_text("0, S/1, +/2", "=/2")
     sig.check_formula(Eq(plus(x, ZERO), x))
     with pytest.raises(SignatureError):
-        sig.check_formula(Eq(Func("*", [x, y]), x))        # невідома функція
+        sig.check_formula(Eq(Func("*", [x, y]), x))       
     with pytest.raises(SignatureError):
-        sig.check_formula(Eq(Func("S", [x, y]), x))        # неправильна арність
+        sig.check_formula(Eq(Func("S", [x, y]), x))       
 
 
 def test_signature_checks_nested_and_quantified():
     sig = Signature.from_text("0, S/1, +/2", "=/2")
     f = ForAll("x", Implies(Eq(plus(x, ZERO), x), Eq(Func("S", [plus(x, y)]), x)))
     sig.check_formula(f)
-    bad = ForAll("x", Eq(Func("S", [Func("?", [x])]), x))   # невідомий символ глибоко всередині
+    bad = ForAll("x", Eq(Func("S", [Func("?", [x])]), x))   
     with pytest.raises(SignatureError):
         sig.check_formula(bad)
