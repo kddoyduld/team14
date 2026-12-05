@@ -1,0 +1,8 @@
+Step 1: OK (inst A2)
+Step 2: OK (inst A2)
+Step 3: OK (inst A1)
+Step 4: OK (congr 3)
+Step 5: OK (trans 2, 4)
+Step 6: OK (congr 5)
+Step 7: OK (trans 1, 6)
+Proof is VALID: goal reached.
