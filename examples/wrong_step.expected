@@ -1,0 +1,6 @@
+Step 1: OK (inst A2)
+Step 2: OK (inst A2)
+Step 3: OK (inst A1)
+Step 4: OK (congr 3)
+Step 5: FAIL (trans 2, 3)
+Proof is INVALID: step 5 is wrong.
