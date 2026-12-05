@@ -90,3 +90,11 @@ class Step:
         self.rule = rule
         self.refs = refs
         self.subst = subst
+if __name__ == '__main__':
+    zero = Func('0', [])
+    x = Var('x')
+    a = Implies(Eq(x, x), Eq(zero, zero))
+    b = Implies(Eq(Var('x'), Var('x')), Eq(Func('0', []), Func('0', [])))
+    print(a == b)                    # True
+    print(Eq(x, zero) == Eq(zero, x))  # False
+    print(Step(1, a, 'mp', [1, 2]).refs)  # [1, 2]
