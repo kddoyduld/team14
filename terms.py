@@ -35,6 +35,12 @@ def free_vars(f) -> set[str]:
             return free_vars(b) - {x}
         case _:
             raise TypeError(f"Невідома формула: {f!r}")
+        case Not(arg=a):
+            return free_vars(a)
+        case And(left=l, right=r):
+            return free_vars(l) | free_vars(r)
+        case Exists(var=x, body=b):
+            return free_vars(b) - {x}
 
 
 # ----------------------------------------------------------- substitute
@@ -86,6 +92,33 @@ def substitute(f, mapping: dict):
                 b = substitute(b, {x: Var(fresh)})
                 x = fresh
             return ForAll(x, substitute(b, inner))
+        case Not(arg=a):
+            return Not(substitute(a, mapping))
+
+        case And(left=l, right=r):
+            return And(substitute(l, mapping),
+                       substitute(r, mapping))
+        
+        case Exists(var=x, body=b):
+            inner = {k: v for k, v in mapping.items() if k != x}
+            if not inner:
+                return f
+        
+            body_free = free_vars(b)
+            incoming = set()
+        
+            for k, v in inner.items():
+                if k in body_free:
+                    incoming |= term_vars(v)
+        
+            if x in incoming:
+                fresh = _fresh_name(
+                    x, incoming | body_free | set(inner)
+                )
+                b = substitute(b, {x: Var(fresh)})
+                x = fresh
+        
+            return Exists(x, substitute(b, inner))
         case _:
             raise TypeError(f"Невідома формула: {f!r}")
 
@@ -119,6 +152,12 @@ def _eq(f, g, lb: list[str], rb: list[str]) -> bool:
         case (Implies(left=l1, right=r1), Implies(left=l2, right=r2)):
             return _eq(l1, l2, lb, rb) and _eq(r1, r2, lb, rb)
         case (ForAll(var=x, body=b1), ForAll(var=y, body=b2)):
+            return _eq(b1, b2, lb + [x], rb + [y])
+        case (Not(arg=a), Not(arg=b)):
+            return _eq(a, b, lb, rb)
+        case (And(left=l1, right=r1), And(left=l2, right=r2)):
+            return (_eq(l1, l2, lb, rb) and _eq(r1, r2, lb, rb))
+        case (Exists(var=x, body=b1), Exists(var=y, body=b2)):
             return _eq(b1, b2, lb + [x], rb + [y])
         case _:
             return False
