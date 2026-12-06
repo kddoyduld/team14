@@ -99,6 +99,22 @@ class ForAll:
         return isinstance(other, ForAll) and self.var == other.var and self.body == other.body
 
 
+
+# ∃x. A
+class Exists:
+    """
+    Квантор існування: exists var. body.
+    Приклад: exists x. x = 0 -> Exists('x', Eq(Var('x'), Func('0', [])))
+    """
+    def __init__(self, var, body):
+        self.var = var
+        self.body = body
+
+    def __eq__(self, other):
+        return (isinstance(other, Exists)
+                and self.var == other.var
+                and self.body == other.body)
+
 # 3. 2 + 0 = 2   by inst A1 [x:=2]
 #    num=3, formula=..., rule='inst', refs=['A1'], subst={'x': ...}
 class Step:
