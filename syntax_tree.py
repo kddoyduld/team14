@@ -58,6 +58,33 @@ class Implies:
         return isinstance(other, Implies) and self.left == other.left and self.right == other.right
 
 
+# ~A
+class Not:
+    """
+    Заперечення: ~arg. Приклад: ~A -> Not(A)
+    """
+    def __init__(self, arg):
+        self.arg = arg
+
+    def __eq__(self, other):
+        return isinstance(other, Not) and self.arg == other.arg
+
+
+# A & B
+class And:
+    """
+    Кон'юнкція: left & right. Приклад: A & B -> And(A, B)
+    """
+    def __init__(self, left, right):
+        self.left = left
+        self.right = right
+
+    def __eq__(self, other):
+        return (isinstance(other, And)
+                and self.left == other.left
+                and self.right == other.right)
+
+
 # forall x. A
 class ForAll:
     """
