@@ -9,7 +9,7 @@
 """
 from __future__ import annotations
 
-from .syntax_tree import Eq, ForAll, Func, Implies, Var
+from syntax_tree import Eq, ForAll, Exists, Func, Implies, Var, Not, And
 
 
 # ------------------------------------------------------------ free_vars
