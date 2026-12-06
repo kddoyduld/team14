@@ -1,0 +1,156 @@
+"""
+Правила з бічними умовами:
+inst, gen, witness, obtain.
+"""
+
+import itertools
+
+from ast_adapter import (
+    Var, ForAll, Exists, RuleError
+)
+
+from stubs_b import (
+    free_vars, substitute, alpha_equal
+)
+
+
+_counter = itertools.count()
+
+
+def inst(fact, subst, scope_vars):
+    """
+    ∀x.P(x), [x:=t] => P(t).
+
+    subst: {'x': term}.
+
+    Підстановка виконується одночасно.
+    """
+
+    if not subst:
+        raise RuleError("inst: порожня підстановка")
+
+    for var, term in subst.items():
+
+        undeclared = free_vars(term) - scope_vars
+
+        if undeclared:
+            raise RuleError(
+                f"inst: не оголошені змінні в терміні для {var}: "
+                + ", ".join(sorted(undeclared))
+            )
+
+    remaining = dict(subst)
+    fresh_for = {}
+
+    cur = fact
+
+    while remaining:
+
+        if not isinstance(cur, ForAll):
+            raise RuleError(
+                "inst: змінні "
+                + ", ".join(sorted(remaining))
+                + " не знайдено серед ведучих ∀"
+            )
+
+        if cur.var not in remaining:
+            raise RuleError(
+                f"inst: у підстановці немає змінної {cur.var}, "
+                "яка стоїть першою під ∀"
+            )
+
+        fresh = f"?{cur.var}_{next(_counter)}"
+
+        fresh_for[fresh] = remaining.pop(cur.var)
+
+        cur = substitute(
+            cur.body,
+            cur.var,
+            Var(fresh)
+        )
+
+    for fresh, term in fresh_for.items():
+        cur = substitute(cur, fresh, term)
+
+    return cur
+
+
+def gen(fact, var, scope_vars, assumption_exprs):
+    """
+    P(x) => ∀x.P(x).
+
+    Умови:
+    1. x оголошена.
+    2. x не вільна в активних гіпотезах.
+    """
+
+    if var not in scope_vars:
+        raise RuleError(
+            f"gen: змінна {var} не оголошена"
+        )
+
+    for a in assumption_exprs:
+
+        if var in free_vars(a):
+            raise RuleError(
+                f"gen: {var} вільна в активній гіпотезі"
+            )
+
+    return ForAll(var, fact)
+
+
+def witness(goal, term, fact, scope_vars):
+    """
+    ∃x.P(x), P(t) => goal.
+
+    Перевіряємо, чи підстановка t замість x
+    у тіло цілі дає наявний факт.
+    """
+
+    if not isinstance(goal, Exists):
+        raise RuleError(
+            "witness: ціль має бути ∃x.P(x)"
+        )
+
+    undeclared = free_vars(term) - scope_vars
+
+    if undeclared:
+        raise RuleError(
+            "witness: не оголошені змінні в свідку: "
+            + ", ".join(sorted(undeclared))
+        )
+
+    result = substitute(goal.body, goal.var, term)
+
+    if not alpha_equal(result, fact):
+        raise RuleError(
+            "witness: факт не збігається з P(t)"
+        )
+
+    return goal
+
+
+def obtain(fact, name, avoid):
+    """
+    ∃x.P(x) => (name, P(name)).
+
+    name має бути свіжою змінною.
+    """
+
+    if not isinstance(fact, Exists):
+        raise RuleError(
+            "obtain: факт має бути ∃x.P(x)"
+        )
+
+    if name in avoid or name in free_vars(fact):
+        raise RuleError(
+            f"obtain: ім'я {name} не свіже"
+        )
+
+    result = substitute(
+        fact.body,
+        fact.var,
+        Var(name)
+    )
+
+    return name, result
