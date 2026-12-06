@@ -1,0 +1,28 @@
+
+"""
+Інтерфейс до функцій роботи зі змінними з terms.py.
+"""
+
+from terms import (
+    free_vars,
+    substitute as _substitute,
+    alpha_equal
+)
+
+from syntax_tree import Var
+
+
+def substitute(e, x, t):
+    """Замінює вільні входження x на терм t."""
+    return _substitute(e, {x: t})
+
+
+def fresh_name(base, avoid):
+    """Створює нове ім'я, якого немає в avoid."""
+
+    name = base
+
+    while name in avoid:
+        name += "'"
+
+    return name
