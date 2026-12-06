@@ -11,7 +11,9 @@
 """
 from __future__ import annotations
 
-from .syntax_tree import Eq, ForAll, Func, Implies, Var
+from syntax_tree import (
+    Eq, ForAll, Exists, Func, Implies, Var, Not, And
+)
 
 
 class SignatureError(Exception):
@@ -76,5 +78,12 @@ class Signature:
                 self.check_formula(r)
             case ForAll(body=b):
                 self.check_formula(b)
+            case Exists(var=x, body=b):
+                self.check_formula(b)
+            case Not(arg=a):
+                self.check_formula(a)
+            case And(left=l, right=r):
+                self.check_formula(l)
+                self.check_formula(r)
             case _:
                 raise TypeError(f"Невідома формула: {f!r}")
