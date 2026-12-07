@@ -9,7 +9,7 @@
 """
 from __future__ import annotations
 
-from syntax_tree import Eq, ForAll, Exists, Func, Implies, Var, Not, And
+from syntax_tree import Eq, ForAll, Ex, Func, Implies, Var, Not, And
 
 
 # ------------------------------------------------------------ free_vars
@@ -33,14 +33,14 @@ def free_vars(f) -> set[str]:
             return free_vars(l) | free_vars(r)
         case ForAll(var=x, body=b):
             return free_vars(b) - {x}
-        case _:
-            raise TypeError(f"Невідома формула: {f!r}")
         case Not(arg=a):
             return free_vars(a)
         case And(left=l, right=r):
             return free_vars(l) | free_vars(r)
-        case Exists(var=x, body=b):
+        case Ex(var=x, body=b):
             return free_vars(b) - {x}
+        case _:
+            raise TypeError(f"Невідома формула: {f!r}")
 
 
 # ----------------------------------------------------------- substitute
@@ -98,26 +98,26 @@ def substitute(f, mapping: dict):
         case And(left=l, right=r):
             return And(substitute(l, mapping),
                        substitute(r, mapping))
-        
+
         case Exists(var=x, body=b):
             inner = {k: v for k, v in mapping.items() if k != x}
             if not inner:
                 return f
-        
+
             body_free = free_vars(b)
             incoming = set()
-        
+
             for k, v in inner.items():
                 if k in body_free:
                     incoming |= term_vars(v)
-        
+
             if x in incoming:
                 fresh = _fresh_name(
                     x, incoming | body_free | set(inner)
                 )
                 b = substitute(b, {x: Var(fresh)})
                 x = fresh
-        
+
             return Exists(x, substitute(b, inner))
         case _:
             raise TypeError(f"Невідома формула: {f!r}")
