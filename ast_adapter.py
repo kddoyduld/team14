@@ -5,7 +5,7 @@
 from dataclasses import dataclass
 
 from syntax_tree import (
-    Var, Func, Eq, Implies, ForAll, Exists, Not, And
+    Var, Func, Eq, Implies, ForAll, Ex, Not, And
 )
 
 

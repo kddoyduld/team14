@@ -40,8 +40,7 @@ RULES = {
 # ============================================================
 
 from ast_adapter import Func, RuleError, is_eq
-from stubs_b import alpha_equal
-
+from terms import alpha_equal
 
 def symm(h):
     """З a = b отримуємо b = a."""

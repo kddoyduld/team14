@@ -1,6 +1,6 @@
 import argparse
 from checker import check_proof
-from parse import parse, parse_proof_file
+from parse import parse_proof_file
 
 
 def main():
