@@ -1,7 +1,7 @@
 """Parser: formulas, terms and the whole proof file."""
 import re
 
-from syntax_tree import Var, Func, Eq, Implies, Not, And, ForAll, Exists, Step
+from syntax_tree import Var, Func, Eq, Implies, Not, And, ForAll, Ex, Step
 from lexer import tokenize
 from signature import Signature, SignatureError, parse_symbol_list
 
@@ -77,7 +77,7 @@ class Parser:
         if self.accept("~"):
             return Not(self.parse_not())
         if self.peek().text in KEYWORDS:
-            quant = ForAll if self.advance().text == "forall" else Exists
+            quant = ForAll if self.advance().text == "forall" else Ex
             if not is_name(self.peek()):
                 self.error("expected a variable name")
             name = self.advance().text

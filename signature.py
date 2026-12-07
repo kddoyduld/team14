@@ -12,7 +12,7 @@
 from __future__ import annotations
 
 from syntax_tree import (
-    Eq, ForAll, Exists, Func, Implies, Var, Not, And
+    Eq, ForAll, Ex, Func, Implies, Var, Not, And
 )
 
 
@@ -28,7 +28,7 @@ def parse_symbol_list(text: str) -> dict[str, int]:
         if not item:
             continue
         name, slash, arity = item.rpartition("/")
-        if not slash:                     
+        if not slash:
             name, arity = item, "0"
         if not name or not arity.isdigit():
             raise SignatureError(f"Неправильне оголошення символу: '{item}'")
@@ -70,7 +70,7 @@ class Signature:
     def check_formula(self, f) -> None:
         """Кидає SignatureError, якщо в формулі є невідомий символ."""
         match f:
-            case Eq(left=l, right=r):      
+            case Eq(left=l, right=r):
                 self.check_term(l)
                 self.check_term(r)
             case Implies(left=l, right=r):
@@ -78,7 +78,7 @@ class Signature:
                 self.check_formula(r)
             case ForAll(body=b):
                 self.check_formula(b)
-            case Exists(var=x, body=b):
+            case Ex(var=x, body=b):
                 self.check_formula(b)
             case Not(arg=a):
                 self.check_formula(a)

@@ -26,8 +26,15 @@ def tokenize(source):
             continue
         if source.startswith("->", i):
             text = "->"
-        elif ch in "~&()":
+        elif source.startswith(":=", i):
+            text = ":="
+        elif ch in "~&()+=.,[]":
             text = ch
+        elif ch.isdigit():          # a numeral: 0, 2, 17
+            j = i
+            while j < len(source) and source[j].isdigit():
+                j += 1
+            text = source[i:j]
         elif ch.isalpha():          # a name: keep reading letters, digits, _
             j = i
             while j < len(source) and (source[j].isalnum() or source[j] == "_"):

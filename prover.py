@@ -1,6 +1,6 @@
 import argparse
 from checker import check_proof
-from parser import parse_file
+from parse import parse, parse_proof_file
 
 
 def main():
@@ -12,7 +12,7 @@ def main():
     args = parser.parse_args()
 
     try:
-        axioms, goal, steps = parse_file(args.input)
+        axioms, goal, steps = parse_proof_file(args.input)
     except FileNotFoundError:
         print(f"Error: файл '{args.input}' не знайдено.")
         return

@@ -101,17 +101,17 @@ class ForAll:
 
 
 # ∃x. A
-class Exists:
+class Ex:
     """
     Квантор існування: exists var. body.
-    Приклад: exists x. x = 0 -> Exists('x', Eq(Var('x'), Func('0', [])))
+    Приклад: exists x. x = 0 -> Ex('x', Eq(Var('x'), Func('0', [])))
     """
     def __init__(self, var, body):
         self.var = var
         self.body = body
 
     def __eq__(self, other):
-        return (isinstance(other, Exists)
+        return (isinstance(other, Ex)
                 and self.var == other.var
                 and self.body == other.body)
 
