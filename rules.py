@@ -34,3 +34,65 @@ RULES = {
     'mp': check_mp,
     'refl': check_refl,
 }
+
+# ============================================================
+# Додаткові правила: симетричність, транзитивність, конгруентність
+# ============================================================
+
+from ast_adapter import Func, RuleError, is_eq
+from stubs_b import alpha_equal
+
+
+def symm(h):
+    """З a = b отримуємо b = a."""
+
+    if not is_eq(h):
+        raise RuleError("symm: очікується a = b")
+
+    return Eq(h.right, h.left)
+
+
+def trans(h1, h2):
+    """З a = b та b = c отримуємо a = c."""
+
+    if not (is_eq(h1) and is_eq(h2)):
+        raise RuleError(
+            "trans: обидва факти мають бути рівностями"
+        )
+
+    if not alpha_equal(h1.right, h2.left):
+        raise RuleError(
+            "trans: середні члени не збігаються "
+            "(з точністю до α)"
+        )
+
+    return Eq(h1.left, h2.right)
+
+
+def congr(name, eqs):
+    """
+    a1=b1, ..., an=bn =>
+    f(a1,...,an) = f(b1,...,bn).
+    """
+
+    if not eqs:
+        raise RuleError(
+            "congr: потрібна хоча б одна рівність"
+        )
+
+    if not all(is_eq(h) for h in eqs):
+        raise RuleError(
+            "congr: усі аргументи мають бути рівностями"
+        )
+
+    left = Func(
+        name,
+        [h.left for h in eqs]
+    )
+
+    right = Func(
+        name,
+        [h.right for h in eqs]
+    )
+
+    return Eq(left, right)
