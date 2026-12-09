@@ -130,6 +130,7 @@ Proof is INVALID: step 5 is wrong.
 syntax_tree.py   # AST-класи та структура кроків доведення
 parser.py        # A: розбір вхідного файлу
 terms.py         # B: робота зі змінними та підстановками
+signature.py     # B: cигнатура мови: символи, арності, перевірка формул.
 checker.py       # C: перевірка доведень
 rules.py         # C, D: правила логічного виведення
 induction.py     # E: математична індукція
