@@ -1,0 +1,20 @@
+domain: N
+functions: 0, S/1
+predicates: =/2
+
+axioms:
+  A1: 0 = 0
+  A2: 0 = 0 -> 1 = 1
+  A3: 1 = 1 -> 2 = 2
+  A4: 2 = 2 -> 3 = 3
+
+goal: 3 = 3
+
+proof:
+1. 0 = 0          by axiom A1
+2. 0 = 0 -> 1 = 1 by axiom A2
+3. 1 = 1          by mp 1, 2
+4. 1 = 1 -> 2 = 2 by axiom A3
+5. 2 = 2          by mp 3, 4
+6. 2 = 2 -> 3 = 3 by axiom A4
+7. 3 = 3          by mp 5, 6
