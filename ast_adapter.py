@@ -28,13 +28,13 @@ def is_var(e):
 
 
 def is_binder(e):
-    return isinstance(e, (ForAll, Exists))
+    return isinstance(e, (ForAll, Ex))
 
 
 def binder_kind(e):
     if isinstance(e, ForAll):
         return "forall"
-    if isinstance(e, Exists):
+    if isinstance(e, Ex):
         return "exists"
     raise TypeError("Вузол не є квантором")
 
@@ -43,7 +43,7 @@ def make_binder(kind, var, body):
     if kind == "forall":
         return ForAll(var, body)
     if kind == "exists":
-        return Exists(var, body)
+        return Ex(var, body)
     raise ValueError(f"Невідомий тип квантора: {kind}")
 
 
@@ -69,7 +69,7 @@ def shape(e):
     if isinstance(e, ForAll):
         return ("forall",)
 
-    if isinstance(e, Exists):
+    if isinstance(e, Ex):
         return ("exists",)
 
     if isinstance(e, Not):
