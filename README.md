@@ -141,7 +141,7 @@ tests/           # тести
 
 ## Розподіл роботи
 
-- **A - Стельмах Анна:** `parser.py` — читання та розбір файлів.
+- **A - Стельмах Анна:** `parse.py` — читання та розбір файлів.
 - **B - Собков Микола:** `terms.py` — `substitute`, `free_vars`, `equal`; `signature.py` — `parse_symbol_list`, `check_formula`. 
 - **C - Меленко Каріна:** `checker.py` — `check_proof`, правила `axiom`, `mp`, `refl`, робота з `assume/end`.
 - **D - Семчку Максим:** `rules.py` — `symm`, `trans`, `congr`, #`inst`#.
