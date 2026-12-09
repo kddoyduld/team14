@@ -1,0 +1,8 @@
+domain: N
+functions: 0, S/1, +/2
+predicates: =/2
+
+goal: 2 + 2 = 2 + 2
+
+proof:
+1. 2 + 2 = 2 + 2    by refl

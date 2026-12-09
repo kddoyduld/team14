@@ -1,6 +1,0 @@
-Step 1: OK (inst A1)
-Step 2: OK (inst A2)
-Step 3: OK (congr hyp)
-Step 4: OK (trans 2, 3)
-Step 5: OK (induction 1, 4)
-Proof is VALID: goal reached.
