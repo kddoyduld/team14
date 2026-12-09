@@ -7,7 +7,7 @@ rules.py — правила логічного виведення.
     axioms — аксіоми: {'A1': формула, ...}
 """
 
-from syntax_tree import Eq, Implies
+from logic.syntax_tree import Eq, Implies
 
 def check_axiom(step, facts, axioms):
     """Крок збігається з аксіомою. Приклад: 1. 0 = 0  by axiom A1"""

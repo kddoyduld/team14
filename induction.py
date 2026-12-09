@@ -1,6 +1,6 @@
 """induction.py — перевірка кроку математичної індукції."""
-from syntax_tree import ForAll, Func, Implies, Var
-from terms import alpha_equal, substitute_var
+from logic.syntax_tree import ForAll, Func, Implies, Var
+from logic.terms import alpha_equal, substitute_var
 
 
 def check_induction(step, facts, axioms):
