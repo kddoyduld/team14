@@ -1,7 +1,7 @@
 import pytest
 
-from logic.signature import Signature, SignatureError, parse_symbol_list
-from logic.syntax_tree import Eq, ForAll, Func, Implies, Var
+from signature import Signature, SignatureError, parse_symbol_list
+from syntax_tree import Eq, ForAll, Func, Implies, Var
 
 ZERO = Func("0", [])
 x, y = Var("x"), Var("y")
