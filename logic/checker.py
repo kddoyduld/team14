@@ -1,4 +1,4 @@
-from rules import RULES
+from logic.rules import RULES
 
 def check_proof(axioms, goal, steps):
     facts = {}
@@ -28,11 +28,11 @@ if __name__ == '__main__':
     one = Func('S', [zero])
     A = Eq(zero, zero)
     B = Eq(one, one)
-    axioms = {'A1': A, 'A2': Implies(A, B)}
+    axioms_ = {'A1': A, 'A2': Implies(A, B)}
 
-    steps = [
+    steps_ = [
         Step(1, A, 'axiom', ['A1']),
         Step(2, Implies(A, B), 'axiom', ['A2']),
         Step(3, B, 'mp', [1, 2]),
     ]
-    check_proof(axioms, B, steps)
+    check_proof(axioms_, B, steps_)

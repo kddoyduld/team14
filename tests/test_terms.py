@@ -2,8 +2,8 @@ import random
 
 import pytest
 
-from syntax_tree import Eq, ForAll, Func, Implies, Var
-from terms import alpha_equal, free_vars, substitute, substitute_var, term_vars
+from logic.syntax_tree import Eq, ForAll, Func, Implies, Var
+from logic.terms import alpha_equal, free_vars, substitute, substitute_var, term_vars
 
 ZERO = Func("0", [])
 

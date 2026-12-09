@@ -1,9 +1,9 @@
 """Parser: formulas, terms and the whole proof file."""
 import re
 
-from syntax_tree import Var, Func, Eq, Implies, Not, And, ForAll, Ex, Step
-from lexer import tokenize
-from signature import Signature, SignatureError, parse_symbol_list
+from logic.syntax_tree import Var, Func, Eq, Implies, Not, And, ForAll, Ex, Step
+from logic.lexer import tokenize
+from logic.signature import Signature, SignatureError, parse_symbol_list
 
 KEYWORDS = ("forall", "exists")
 
