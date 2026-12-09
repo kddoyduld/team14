@@ -141,7 +141,7 @@ tests/           # тести
 ## Розподіл роботи
 
 - **A:** `parser.py` — читання та розбір файлів.
-- **B:** `terms.py` — `substitute`, `free_vars`, `equal`, `signature.py` — `parse_symbol_list`, `check_formula`. 
+- **B:** `terms.py` — `substitute`, `free_vars`, `equal`; `signature.py` — `parse_symbol_list`, `check_formula`. 
 - **C:** `checker.py` — `check_proof`, правила `axiom`, `mp`, `refl`, робота з `assume/end`.
 - **D:** `rules.py` — `symm`, `trans`, `congr`, `inst`.
 - **E:** `induction.py`, `prover.py`, приклади, тести та README.
