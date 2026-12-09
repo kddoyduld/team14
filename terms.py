@@ -99,7 +99,7 @@ def substitute(f, mapping: dict):
             return And(substitute(l, mapping),
                        substitute(r, mapping))
 
-        case Exists(var=x, body=b):
+        case Ex(var=x, body=b):
             inner = {k: v for k, v in mapping.items() if k != x}
             if not inner:
                 return f
@@ -118,7 +118,7 @@ def substitute(f, mapping: dict):
                 b = substitute(b, {x: Var(fresh)})
                 x = fresh
 
-            return Exists(x, substitute(b, inner))
+            return Ex(x, substitute(b, inner))
         case _:
             raise TypeError(f"Невідома формула: {f!r}")
 
@@ -157,7 +157,7 @@ def _eq(f, g, lb: list[str], rb: list[str]) -> bool:
             return _eq(a, b, lb, rb)
         case (And(left=l1, right=r1), And(left=l2, right=r2)):
             return (_eq(l1, l2, lb, rb) and _eq(r1, r2, lb, rb))
-        case (Exists(var=x, body=b1), Exists(var=y, body=b2)):
+        case (Ex(var=x, body=b1), Ex(var=y, body=b2)):
             return _eq(b1, b2, lb + [x], rb + [y])
         case _:
             return False
