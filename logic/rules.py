@@ -8,6 +8,8 @@ rules.py — правила логічного виведення.
 """
 
 from logic.syntax_tree import Eq, Implies
+from logic.terms import alpha_equal
+from logic.induction import check_induction
 
 def check_axiom(step, facts, axioms):
     """Крок збігається з аксіомою. Приклад: 1. 0 = 0  by axiom A1"""
@@ -39,8 +41,8 @@ RULES = {
 # Додаткові правила: симетричність, транзитивність, конгруентність
 # ============================================================
 
-from ast_adapter import Func, RuleError, is_eq
-from terms import alpha_equal
+from logic.ast_adapter import Func, RuleError, is_eq
+from logic.terms import alpha_equal
 
 def symm(h):
     """З a = b отримуємо b = a."""
