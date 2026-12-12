@@ -1,0 +1,11 @@
+domain: nat
+functions: 0, S/1, +/2
+predicates: =/2
+axioms:
+A1: forall x. x + 0 = x
+H1: (a + 0) + 0 = a
+goal: a = a
+proof:
+1. (a + 0) + 0 = a  by axiom H1
+2. a + 0 = a  by rewrite A1, 1
+3. a = a  by rewrite A1, 2
