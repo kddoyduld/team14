@@ -37,9 +37,7 @@ RULES = {
     'refl': check_refl,
 }
 
-# ============================================================
 # Додаткові правила: симетричність, транзитивність, конгруентність
-# ============================================================
 
 from logic.ast_adapter import Func, RuleError, is_eq
 from logic.terms import alpha_equal
@@ -98,11 +96,11 @@ def congr(name, eqs):
 
     return Eq(left, right)
 
-# ============================================================
+
 # Правило rewrite: переписування за рівністю
 # Приклад кроку:  2. a + 0 = a  by rewrite A1, 1
 #   A1 — рівність (аксіома або крок), 1 — крок, у якому переписуємо
-# ============================================================
+
 import itertools
 
 from logic.syntax_tree import ForAll, Var
@@ -209,10 +207,9 @@ def check_rewrite(step, facts, axioms):
 
 RULES['rewrite'] = check_rewrite
 
-# ============================================================
+
 # Решта правил D: symm, trans, congr, inst, gen, witness, obtain
-# Дописати В КІНЕЦЬ rules.py ПІСЛЯ блоку з rewrite (потрібні _fact та імпорти звідти).
-# ============================================================
+
 from logic.syntax_tree import Ex
 from logic.terms import free_vars
 
