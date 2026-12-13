@@ -11,7 +11,7 @@ class Token:
 def tokenize(source):
     """Tokenize"""
     tokens = []
-    i, line, col = 0, 1, 1          # i: index in the string; line, col: for humans
+    i, line, col = 0, 1, 1        
     while i < len(source):
         ch = source[i]
         if ch == "\n":
@@ -20,7 +20,7 @@ def tokenize(source):
         if ch in " \t\r":
             i, col = i + 1, col + 1
             continue
-        if ch == "#":               # skip a comment up to the end of the line
+        if ch == "#":              
             while i < len(source) and source[i] != "\n":
                 i, col = i + 1, col + 1
             continue
@@ -30,12 +30,12 @@ def tokenize(source):
             text = ":="
         elif ch in "~&()+=.,[]":
             text = ch
-        elif ch.isdigit():          # a numeral: 0, 2, 17
+        elif ch.isdigit():          
             j = i
             while j < len(source) and source[j].isdigit():
                 j += 1
             text = source[i:j]
-        elif ch.isalpha():          # a name: keep reading letters, digits, _
+        elif ch.isalpha():         
             j = i
             while j < len(source) and (source[j].isalnum() or source[j] == "_"):
                 j += 1
