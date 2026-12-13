@@ -57,7 +57,6 @@ class Parser:
         t = self.peek()
         raise ValueError(f"SyntaxError at {t.line}:{t.col}: {message}")
 
-    # ------------------------------------------------------- formulas
     def parse_implies(self):
         """parse implication (right-associative)"""
         left = self.parse_and()
@@ -109,7 +108,6 @@ class Parser:
         self.expect("=")
         return Eq(left, self.parse_term())
 
-    # ---------------------------------------------------------- terms
     def parse_term(self):
         """parse sums: a + b + c (left-associative)"""
         node = self.parse_term_atom()
@@ -160,7 +158,6 @@ def parse_term(source, funcs=None):
     return result
 
 
-# ------------------------------------------------------------ file level
 SECTION = re.compile(r"^(domain|functions|predicates|axioms|goal|proof)\s*:\s*(.*)$")
 STEP = re.compile(r"^(\d+)\s*\.\s*(.+?)\s+by\s+(\w+)\s*(.*)$")
 
